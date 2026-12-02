@@ -3,7 +3,7 @@
 
 ## Video Demo
 
-Rekaman demo mandiri: https://youtu.be/6MHCbYvaQc8
+Rekaman demo : https://youtu.be/6MHCbYvaQc8
 
 ## 1. Deskripsi Proyek
 
