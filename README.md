@@ -1,6 +1,10 @@
 
 # Kelompok 4 — Pipeline Data Terbuka Serverless dan Dashboard
 
+## Video Demo
+
+Rekaman demo mandiri: https://youtu.be/6MHCbYvaQc8
+
 ## 1. Deskripsi Proyek
 
 Proyek ini merupakan implementasi pipeline data cuaca Jakarta berbasis serverless menggunakan Cloudflare Workers, R2 Object Storage, dan D1 Database.
@@ -127,7 +131,7 @@ python src/analysis/build_dashboard_data.py
 
 Hasil analisis tersedia pada `src/analysis/output/`.
 
-Snapshot untuk dashboard disimpan sebagai `historical-dashboard.json`.
+Snapshot untuk dashboard tersimpan di `src/analysis/output/historical-dashboard.json` dan merupakan berkas yang sama dengan yang diunggah ke root bucket R2.
 
 Jika hasil analisis diperbarui, file tersebut harus diunggah kembali secara manual ke root bucket R2.
 
@@ -261,7 +265,7 @@ Halaman `/history` dirancang menampilkan:
 
 Data diperoleh dari `historical-dashboard.json` pada R2.
 
-Endpoint JSON historis sudah berhasil diverifikasi. Tampilan final perlu diperiksa kembali setelah deployment Worker terbaru.
+Endpoint JSON historis dan tampilan `/history` terlihat berjalan pada deployment live (`docs/evidence/history-dashboard.png`). Verifikasi ulang setelah deployment Worker terakhir belum dicatat; hasilnya dicantumkan di `docs/runbook.md` bagian 13.
 
 ## 12. Monitoring dan Biaya
 
@@ -277,13 +281,10 @@ Laporan lengkap tersedia pada:
 
 ## 13. Pembagian Tugas
 
-| Anggota | Peran |
-|---|---|
-| Orang 1 | Data Preparation |
-| Orang 2 | Data Analysis |
-| Orang 3 | Cloud Engineer |
-| Orang 4 | Database & Operations |
-| Orang 5 | Dashboard & Integration |
+| Anggota | Akun GitHub | Peran |
+|---|---|---|
+| Samuel Pangestu | `samuelpangestu83-stack` | Analysis Layer: akuisisi dan validasi data, `analysis.py`, laporan analisis, snapshot historis |
+| Muhammad Adrian | `adrian-project` | Infra & Ops Layer: Cloudflare Workers/D1/R2, dashboard, deployment, monitoring, runbook, biaya |
 
 Detail kontribusi dicatat dalam `docs/role-log.md`.
 
